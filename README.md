@@ -46,26 +46,41 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 
 ## The agent and its interface
 
-The agent needs your own free Groq key: create `.env` in the project folder with one line,
-`GROQ_API_KEY=<your key>` (key from console.groq.com/keys). `.env` is in `.gitignore`.
-Then start the interface and open http://127.0.0.1:7860:
+The saved logistic regression (`models/short_sleep_model.joblib`) predicts the probability of short sleep
+for one student. A language model, `openai/gpt-oss-120b` on [Groq](https://console.groq.com) (free tier),
+turns that number and the student's main factors into a short explanation in plain words.
+
+1. **Get a key (once per person).** Log in at console.groq.com/keys and click *Create API Key*.
+2. **Create `.env`** in the project folder (next to `pyproject.toml`) with one line, no quotes or spaces:
+   `GROQ_API_KEY=<your key>`. Make it in VS Code, not Notepad (which can save it as `.env.txt`).
+   `.env` is in `.gitignore`, so it never goes into Git. Never write the key in a notebook or a `.py` file.
+3. **Start the interface** and open http://127.0.0.1:7860:
 
 ```bash
 uv run python -m src.app
 ```
+
+Fill in a student and press **Predict**: you get the probability, what pushes it up or down compared with
+an average student, and an explanation you can ask follow-up questions about.
+`notebooks/04_agent.ipynb` shows the same steps one by one and can also start the interface.
+
+Without a key everything still runs, but the language model's answers are replaced by a short note.
+Groq retires models now and then: if you get *model not found*, put a current name from the
+[Models page](https://console.groq.com/docs/models) in `MODEL` in `src/agent.py`.
 
 ## Folders
 
 ```
 notebooks/          the analysis, one notebook per step, run in number order
   01_cleaning         raw NHIS file -> data/processed/clean_dataset.csv
-  02_eda              (next) exploratory analysis and figures
-  03_modelling        (next) baseline and models
+  02_eda              exploratory analysis and figures
+  03_modelling        baseline and models; saves the chosen model to models/
   04_agent            the GenAI component: the saved model predicts, a language model explains
 src/                shared code: paths (config.py), downloading the data (data.py),
                     the agent (agent.py) and its interface (app.py)
 data/raw/           the NHIS file, downloaded automatically (not in Git)
 data/processed/     clean_dataset.csv (not in Git, made by 01_cleaning)
+models/             short_sleep_model.joblib, the saved model the agent uses
 docs/               variables.md (every column and its codes) and codebook screenshots
 reports/figures/    figures for the report
 .gitconfig          the notebook filter (removes metadata on commit), turned on in step 3
