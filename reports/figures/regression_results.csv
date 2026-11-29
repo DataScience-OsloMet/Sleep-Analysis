@@ -1,0 +1,4 @@
+model,mae,rmse,r2
+Baseline (mean),0.996,1.303,-0.003
+Linear Regression,0.958,1.259,0.063
+Random Forest,0.977,1.292,0.014
