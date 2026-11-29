@@ -44,6 +44,16 @@ Runs every notebook from top to bottom, in order, and saves the outputs in the n
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 ```
 
+## The agent and its interface
+
+The agent needs your own free Groq key: create `.env` in the project folder with one line,
+`GROQ_API_KEY=<your key>` (key from console.groq.com/keys). `.env` is in `.gitignore`.
+Then start the interface and open http://127.0.0.1:7860:
+
+```bash
+uv run python -m src.app
+```
+
 ## Folders
 
 ```
@@ -51,8 +61,9 @@ notebooks/          the analysis, one notebook per step, run in number order
   01_cleaning         raw NHIS file -> data/processed/clean_dataset.csv
   02_eda              (next) exploratory analysis and figures
   03_modelling        (next) baseline and models
-  04_agent            (next) the GenAI component
-src/                shared code: paths (config.py) and downloading the data (data.py)
+  04_agent            the GenAI component: the saved model predicts, a language model explains
+src/                shared code: paths (config.py), downloading the data (data.py),
+                    the agent (agent.py) and its interface (app.py)
 data/raw/           the NHIS file, downloaded automatically (not in Git)
 data/processed/     clean_dataset.csv (not in Git, made by 01_cleaning)
 docs/               variables.md (every column and its codes) and codebook screenshots
