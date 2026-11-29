@@ -1,3 +1,6 @@
+# Secrets (API keys)
+.env
+
 # Virtual environment
 .venv/
 venv/

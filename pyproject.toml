@@ -14,6 +14,9 @@ dependencies = [
     "statsmodels>=0.15",
     "jupyter>=1.1",      # notebooks in VS Code or JupyterLab, and nbconvert to run them all
     "truststore>=0.10",  # fixes certificate errors when downloading on school networks
+    "groq>=1.7.0",
+    "python-dotenv>=1.2.4",
+    "gradio>=6.32.0",
 ]
 
 # Installs `src` into .venv, so `from src.data import ...` works in every notebook
