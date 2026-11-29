@@ -23,3 +23,7 @@ Thumbs.db
 .claude/
 .github/*
 !.github/workflows/
+
+
+#agent
+.env
