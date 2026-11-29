@@ -1,0 +1,6 @@
+model,accuracy,precision,recall,f1
+Baseline (most frequent),0.77,0.0,0.0,0.0
+Logistic Regression,0.585,0.296,0.58,0.392
+Decision Tree,0.539,0.264,0.56,0.359
+Random Forest,0.724,0.344,0.22,0.268
+k-NN,0.76,0.0,0.0,0.0
