@@ -50,11 +50,38 @@ The saved logistic regression (`models/short_sleep_model.joblib`) predicts the p
 for one student. A language model, `openai/gpt-oss-120b` on [Groq](https://console.groq.com) (free tier),
 turns that number and the student's main factors into a short explanation in plain words.
 
-1. **Get a key (once per person).** Log in at console.groq.com/keys and click *Create API Key*.
-2. **Create `.env`** in the project folder (next to `pyproject.toml`) with one line, no quotes or spaces:
-   `GROQ_API_KEY=<your key>`. Make it in VS Code, not Notepad (which can save it as `.env.txt`).
-   `.env` is in `.gitignore`, so it never goes into Git. Never write the key in a notebook or a `.py` file.
-3. **Start the interface** and open http://127.0.0.1:7860:
+### Get your own Groq key (once per person, free)
+
+1. Go to [console.groq.com](https://console.groq.com) and sign up or log in (Google, GitHub or e-mail all work).
+   No credit card is needed.
+2. Open [API Keys](https://console.groq.com/keys) in the menu on the left and click **Create API Key**.
+3. Give it a name (for example `sleep-analysis`) and click **Submit**.
+4. **Copy the key now** (it starts with `gsk_`). Groq only shows it once. If you lose it, delete it and make a new one.
+
+### Put the key in `.env`
+
+The project has a template, `.env.example`, which shows how `.env` should look. Copy it to `.env`
+in the project folder (next to `pyproject.toml`):
+
+```powershell
+Copy-Item .env.example .env
+```
+
+On Mac or Linux: `cp .env.example .env`. Then open `.env` in VS Code and paste your key after the `=`,
+with no quotes or spaces:
+
+```
+GROQ_API_KEY=gsk_your_key_here
+```
+
+- `.env` is in `.gitignore`, so it never goes into Git. Never put the key in `.env.example`, a notebook or a `.py` file.
+- Use VS Code, not Notepad (Notepad can save it as `.env.txt`).
+- If a notebook is already open, restart its kernel after you make `.env`, so it reads the key.
+- To check that it works: `uv run python -c "from src.agent import client; print(client is not None)"` should print `True`.
+
+### Start the interface
+
+Run this and open http://127.0.0.1:7860:
 
 ```bash
 uv run python -m src.app
@@ -83,6 +110,7 @@ data/processed/     clean_dataset.csv (not in Git, made by 01_cleaning)
 models/             short_sleep_model.joblib, the saved model the agent uses
 docs/               variables.md (every column and its codes) and codebook screenshots
 reports/figures/    figures for the report
+.env.example        template for .env (your Groq key); copy it to .env and fill in the key
 .gitconfig          the notebook filter (removes metadata on commit), turned on in step 3
 .gitattributes      applies that filter to every .ipynb file
 ```
@@ -126,3 +154,8 @@ In the code:
   certificates and then with curl. If it still fails, download
   [adult24csv.zip](https://ftp.cdc.gov/pub/Health_Statistics/NCHS/Datasets/NHIS/2024/adult24csv.zip)
   in your browser, unzip it and put `adult24.csv` in `data/raw/`.
+- **"[No answer: GROQ_API_KEY is missing]"**: `.env` is missing, is called `.env.txt`, is not in the project folder,
+  or the line is empty. Check it against `.env.example`, then restart the kernel.
+- **"[No answer: the language model could not be reached (AuthenticationError)]"**: the key is wrong or deleted.
+  Make a new one at [console.groq.com/keys](https://console.groq.com/keys) and paste it into `.env`.
+- **"... (RateLimitError)"**: the free tier has a limit per minute and per day. Wait a minute and try again.

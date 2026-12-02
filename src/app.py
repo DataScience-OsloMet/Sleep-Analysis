@@ -6,7 +6,7 @@ or from 04_agent.ipynb with  build_app().launch()
 
 import gradio as gr
 
-from src.agent import (ACTIVITY, FOOD, FREQUENCY, KIDS, MIN_EFFECT, SEX, SYSTEM,
+from src.agent import (ACTIVITY, BASE_RATE, FOOD, FREQUENCY, KIDS, MIN_EFFECT, SEX, SYSTEM,
                        Dialog, explanation_prompt, predict)
 
 DISCLAIMER = (
@@ -16,8 +16,7 @@ DISCLAIMER = (
 )
 
 FOLLOW_UP = (
-    " Answer follow-up questions about this prediction in the same way."
-    " If the student asks what would happen if something changed, do not guess a number:"
+    "\n\nIf the student asks what would happen if something changed, do not guess a number:"
     " tell them to change it in the form on the left and press Predict again."
 )
 
@@ -44,7 +43,7 @@ def run_prediction(age, sex, hours, depression, anxiety, activity, food, kids):
     factors = "\n".join(
         f"- {'↑' if c > 0 else '↓'} {text}" for _, text, c in result["factors"] if abs(c) > MIN_EFFECT
     )
-    summary = f"## {prob:.0%} chance of sleeping under 7 hours\n\n**What moves it, compared with an average student in the data**\n\n{factors}"
+    summary = f"## {prob:.0%} chance of sleeping under 7 hours\n\nThe average student in the data: {BASE_RATE:.0%}\n\n**What moves it, compared with an average student in the data**\n\n{factors}"
     chat = [{"role": "assistant", "content": explanation}]
     return summary, chat, dialog
 
@@ -68,7 +67,7 @@ def build_app() -> gr.Blocks:
             with gr.Column(scale=1):
                 age = gr.Slider(18, 29, value=22, step=1, label="Age")
                 sex = gr.Radio(_choices(SEX), value=2, label="Sex")
-                hours = gr.Slider(0, 80, value=16, step=1, label="Weekly work hours")
+                hours = gr.Slider(0, 60, value=16, step=1, label="Weekly work hours")  # little data above 60
                 depression = gr.Dropdown(_choices(FREQUENCY), value=4, label="How often depressed")
                 anxiety = gr.Dropdown(_choices(FREQUENCY), value=4, label="How often worried, nervous or anxious")
                 activity = gr.Dropdown(_choices(ACTIVITY), value=3, label="Physical activity")
